@@ -1,0 +1,12 @@
+[
+  // Both player and NPC spears use the spearstab weapon ability. If
+  // windup rotation is disabled, NPCs won't be able to aim spears.
+  // Enabling it seems to have no negative effect on players' use of
+  // spears. (NPC spears are not aimable in the base game, but I enable
+  // them to be aimed in this mod. Also, mods that enable the player to
+  // give player weapons to NPCs won't work correctly without this.)
+  { "op" : "replace",
+    "path" : "/ability/stances/windup/allowRotate",
+    "value" : true
+  }
+]

@@ -12,6 +12,16 @@
     "value" : 35
   },
 
+  // Tweak existing weapon ranges.
+  { "op" : "replace",
+    "path" : "/npcCombat/meleeWeaponRanges/npcspear/minRange",
+    "value" : 4.0
+  },
+  { "op" : "replace",
+    "path" : "/npcCombat/meleeWeaponRanges/npcspear/maxRange",
+    "value" : 6.0
+  },
+
   // Fix a crash bug in coordinator.lua.
   { "op" : "add",
     "path" : "/scripts/-",
@@ -169,8 +179,8 @@
   { "op" : "add",
     "path" : "/npcCombat/meleeWeaponRanges/npcfeneroxspear",
     "value" : {
-      "minRange" : 3.0,
-      "maxRange" : 5.0
+      "minRange" : 4.0,
+      "maxRange" : 6.0
     }
   },
   { "op" : "add",
@@ -185,13 +195,6 @@
     "value" : {
       "minRange" : 2.5,
       "maxRange" : 4.0
-    }
-  },
-  { "op" : "add",
-    "path" : "/npcCombat/meleeWeaponRanges/nurusspearmelee",
-    "value" : {
-      "minRange" : 3.0,
-      "maxRange" : 5.0
     }
   }
 ]

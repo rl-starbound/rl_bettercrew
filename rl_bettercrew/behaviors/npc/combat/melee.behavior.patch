@@ -1,7 +1,8 @@
 [
-  // Do not swap items if a melee attack is imminent. Also, replace the
-  // faulty base game `swapItemSlots` function with the improved version
-  // provided by this mod.
+  // Do not swap items if a melee attack is imminent, or if within range
+  // of initiating a melee attack. Also, replace the faulty base game
+  // `swapItemSlots` function with the improved version provided by this
+  // mod.
   [
     { "op" : "test",
       "path" : "/root/children/1/children/2/children/0/child/children/2/type",
@@ -31,6 +32,52 @@
               "parameters": {
                 "name": {"key": "meleeAttackImminent"}
               }
+            }
+          },
+          {
+            "title": "inverter",
+            "type": "decorator",
+            "name": "inverter",
+            "parameters": {},
+            "child": {
+              "title": "sequence",
+              "type": "composite",
+              "name": "sequence",
+              "parameters": {},
+              "children": [
+                {
+                  "title": "groupResource",
+                  "type": "action",
+                  "name": "groupResource",
+                  "parameters": {
+                    "groupId": {"value": "combat"},
+                    "name": {"value": "maxRange"}
+                  },
+                  "output": {
+                    "number": "maxRange"
+                  }
+                },
+                {
+                  "title": "entityInRange",
+                  "type": "action",
+                  "name": "entityInRange",
+                  "parameters": {
+                    "entity": {"key": "target"},
+                    "position": {"key": "self"},
+                    "xRange": {"key": "maxRange"}
+                  }
+                },
+                {
+                  "title": "entityInRange",
+                  "type": "action",
+                  "name": "entityInRange",
+                  "parameters": {
+                    "entity": {"key": "target"},
+                    "position": {"key": "self"},
+                    "yRange": {"value": 5}
+                  }
+                }
+              ]
             }
           },
           {

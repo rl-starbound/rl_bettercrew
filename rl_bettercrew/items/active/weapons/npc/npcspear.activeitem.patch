@@ -1,5 +1,9 @@
 [
   { "op" : "replace",
+    "path" : "/aimOffset",
+    "value" : -0.5
+  },
+  { "op" : "replace",
     "path" : "/primaryAbility/fireTime",
     "value" : [1.1, 1.1]
   },
@@ -8,7 +12,19 @@
     "value" : [4.5, 5.5]
   },
   { "op" : "replace",
+    "path" : "/primaryAbility/stances/idle/allowRotate",
+    "value" : true
+  },
+  { "op" : "replace",
     "path" : "/primaryAbility/stances/windup/duration",
     "value" : 0.1
+  },
+  { "op" : "replace",
+    "path" : "/primaryAbility/stances/windup/allowRotate",
+    "value" : true
+  },
+  { "op" : "replace",
+    "path" : "/primaryAbility/stances/hold/allowRotate",
+    "value" : true
   }
 ]
